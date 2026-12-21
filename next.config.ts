@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
     deviceSizes: [360, 640, 768, 1024, 1280, 1536, 1920, 2400],
   },
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/founders", destination: "/founder", permanent: true }];
+  },
   turbopack: {
     rules: {
       "*.css": {

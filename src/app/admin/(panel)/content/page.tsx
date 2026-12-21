@@ -11,7 +11,7 @@ const SECTIONS = [
   ["hero", "Hero"],
   ["homepage_featured", "Homepage featured"],
   ["about", "About"],
-  ["founders", "Founders"],
+  ["founders", "Founder"],
   ["social", "Social"],
   ["contact", "Contact"],
 ] as const;

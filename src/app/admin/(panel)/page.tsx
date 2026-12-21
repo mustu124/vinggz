@@ -30,7 +30,7 @@ export default async function DashboardPage() {
     { label: "Add an artwork", href: "/admin/artworks/new" },
     { label: "Add an Instagram post", href: "/admin/instagram" },
     { label: "Edit the About page", href: "/admin/content#about" },
-    { label: "Edit the Founders page", href: "/admin/content#founders" },
+    { label: "Edit the Founder page", href: "/admin/content#founders" },
     { label: "Choose homepage featured works", href: "/admin/content#homepage_featured" },
   ];
 

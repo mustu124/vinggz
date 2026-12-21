@@ -9,7 +9,7 @@ import { CONTENT_TAG } from "@/lib/supabase/server";
  */
 export function revalidatePublic(extraPaths: string[] = []) {
   updateTag(CONTENT_TAG);
-  for (const p of ["/", "/works", "/instagram", "/about", "/founders", "/contact", ...extraPaths]) {
+  for (const p of ["/", "/works", "/instagram", "/about", "/founder", "/contact", ...extraPaths]) {
     revalidatePath(p);
   }
   revalidatePath("/works/[slug]", "page");

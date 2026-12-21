@@ -183,8 +183,8 @@ function FoundersSection({ initial }: { initial: FoundersContent }) {
   return (
     <Section
       id="founders"
-      title="Founders"
-      description="The Founders page: photo, name, role, story and a short quote. Until a story is saved, the page shows placeholder text."
+      title="Founder"
+      description="The Founder page: photo, name, role, story and a short quote. Until a story is saved, the page shows placeholder text."
       pending={pending}
       onSave={() => save({ name, role, image_url: image, story, quote })}
     >

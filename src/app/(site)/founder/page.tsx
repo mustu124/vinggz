@@ -13,15 +13,15 @@ export async function generateMetadata(): Promise<Metadata> {
   const founders = await getSiteContent("founders");
   const name = founders.name?.trim();
   return {
-    title: "Founders",
+    title: "Founder",
     description: name
       ? `${name}, ${founders.role?.trim() || "founder"} of Vinggz: the story behind the studio.`
       : "The founder of Vinggz and the story behind the studio.",
-    alternates: { canonical: "/founders" },
+    alternates: { canonical: "/founder" },
   };
 }
 
-export default async function FoundersPage() {
+export default async function FounderPage() {
   const founders = await getSiteContent("founders");
   const hasStory = Boolean(founders.story?.some((p) => p.trim()));
   const name = founders.name?.trim() || FALLBACK.founders.name;
@@ -42,7 +42,7 @@ export default async function FoundersPage() {
 
         <div className="flex flex-col gap-12 lg:pt-12">
           <Reveal className="flex flex-col gap-5">
-            <p className="label text-smoke">Founders</p>
+            <p className="label text-smoke">Founder</p>
             <h1 className="font-serif text-5xl leading-[1.02] text-moonlight sm:text-7xl">{name}</h1>
             <p className="label text-silver">{role}</p>
           </Reveal>

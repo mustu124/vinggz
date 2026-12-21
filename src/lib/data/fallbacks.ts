@@ -17,10 +17,11 @@ export const FALLBACK = {
   founders: {
     image: "/images/founders/jiji.webp",
     name: "The Founder",
-    role: "Founder and artist",
+    role: "Founder & Artist",
     story: [
-      "The founder's story will be shared here soon: how the studio began, the first works made in it, and the ideas that still shape every piece.",
-      "Until then, the works themselves tell much of the story. Each one begins in darkness and is built slowly, layer by layer, towards the light.",
+      "I've always found art to be my favourite way of expressing what I feel, sometimes in ways words simply cannot. I'm drawn to textures, layers and the magic of watching an idea slowly come to life. Working with resin and texture gives me endless room to experiment, explore and let my imagination wander.",
+      "I love creating from my own thoughts and emotions, but I equally enjoy bringing a designer's vision to life. Stepping into someone else's imagination, working with the unknown and discovering something beautiful along the way is a challenge I genuinely enjoy.",
+      "For me, it's never just about the finished piece; it's about the little discoveries, unexpected details and emotions that go into creating it. Every artwork carries a little piece of me.",
     ],
     quote: "Every piece begins in darkness and finds its way to the light.",
   },
