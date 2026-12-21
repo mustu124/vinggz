@@ -1,26 +1,247 @@
 @import "tailwindcss";
 
+/*
+ * Vinggz design system.
+ * Tailwind v4 is configured in CSS: the @theme block below is the Tailwind
+ * config (colour tokens, fonts, easing). Every token is also a CSS variable.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --obsidian: #050506;
+  --graphite: #111114;
+  --gunmetal: #2a2a30;
+  --smoke: #8a8a93;
+  --silver: #c9ccd3;
+  --moonlight: #ffffff;
+  --feather-mid: #6b6b74;
+  --ease-wing: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: var(--obsidian);
+  --color-graphite: var(--graphite);
+  --color-gunmetal: var(--gunmetal);
+  --color-smoke: var(--smoke);
+  --color-silver: var(--silver);
+  --color-moonlight: var(--moonlight);
+  --color-feather-mid: var(--feather-mid);
+
+  --font-script: var(--font-pinyon), "Snell Roundhand", cursive;
+  --font-serif: var(--font-cormorant), "Cormorant", Georgia, serif;
+  --font-sans: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+
+  --ease-wing: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --animate-shimmer: shimmer 0.6s var(--ease-wing) 1;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes shimmer {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(220%) skewX(-20deg);
   }
 }
 
+/* ---------- Base ---------- */
+
+html {
+  background: var(--obsidian);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--obsidian);
+  color: var(--moonlight);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--silver);
+  color: var(--obsidian);
+}
+
+/* Thin silver scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gunmetal) var(--obsidian);
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gunmetal);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--silver);
+}
+
+/* Silver focus rings everywhere, only for keyboard users */
+:focus-visible {
+  outline: 1px solid var(--silver);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Lenis smooth scroll support */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Utilities ---------- */
+
+@utility label {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 11px;
+  line-height: 1.6;
+  font-weight: 500;
+  @media (width >= 48rem) {
+    font-size: 12px;
+  }
+}
+
+@utility hairline {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  background: var(--gunmetal);
+}
+
+@utility bg-feather {
+  background-image: linear-gradient(
+    180deg,
+    var(--moonlight) 0%,
+    var(--feather-mid) 50%,
+    var(--gunmetal) 100%
+  );
+}
+
+@utility bg-feather-x {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gunmetal) 15%,
+    var(--feather-mid) 50%,
+    var(--gunmetal) 85%,
+    transparent 100%
+  );
+}
+
+@utility text-feather {
+  background-image: linear-gradient(
+    180deg,
+    var(--moonlight) 0%,
+    var(--silver) 55%,
+    var(--feather-mid) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility silver-glow {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      rgb(201 204 211 / 0.16),
+      rgb(201 204 211 / 0.05) 55%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.7s var(--ease-wing);
+  }
+  &:hover::before,
+  &:focus-within::before {
+    opacity: 1;
+  }
+}
+
+/* Film grain, used as a fixed overlay */
+@utility grain {
+  &::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Underline that draws from the left on hover */
+@utility link-draw {
+  background-image: linear-gradient(var(--silver), var(--silver));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-wing), color 0.6s var(--ease-wing);
+  padding-bottom: 2px;
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Image hover scale (1.03, 0.7s) */
+@utility img-hover {
+  transition: transform 0.7s var(--ease-wing);
+}
+.group:hover .img-hover,
+.group:focus-visible .img-hover {
+  transform: scale(1.03);
+}
+
+/* Drop cap for biography */
+@utility drop-cap {
+  &::first-letter {
+    float: left;
+    font-family: var(--font-serif);
+    font-size: 4.4em;
+    line-height: 0.82;
+    padding: 0.06em 0.14em 0 0;
+    color: var(--moonlight);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Intro loader: hidden before paint for returning visitors (see introBootScript) */
+html[data-intro="seen"] [data-intro-loader] {
+  display: none !important;
 }
