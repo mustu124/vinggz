@@ -3,6 +3,7 @@ export const FALLBACK = {
   heroHeadline: "Where shadow holds the light.",
   heroSubline: "Mixed media artist",
   aboutHeadline: "A small studio, a world of possibilities.",
+  aboutImage: "/images/about/studio.webp",
   statement:
     "It's a small space, but one that holds endless ideas, experiments and possibilities. And I wouldn't have it any other way.",
   biography: [

@@ -30,7 +30,7 @@ export default async function AboutPage() {
     <>
       <Container size="wide" className="grid items-start gap-16 pt-36 sm:pt-44 lg:grid-cols-[1fr_1fr] lg:gap-24">
         <Reveal variant="mask" className="lg:sticky lg:top-28">
-          <Portrait src={about.portrait_url} alt="Portrait of the artist Vinggz" />
+          <Portrait src={about.portrait_url || FALLBACK.aboutImage} alt="In the studio: a textured canvas in progress, with brush and palette" />
         </Reveal>
 
         <div className="flex flex-col gap-14 lg:pt-16">
