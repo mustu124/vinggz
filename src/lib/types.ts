@@ -55,6 +55,8 @@ export type HeroContent = {
 export type MaterialPair = { label: string; value: string };
 
 export type AboutContent = {
+  /** Page heading. Text after the first comma is set in the script face. */
+  headline?: string;
   biography?: string[];
   statement?: string;
   portrait_url?: string;

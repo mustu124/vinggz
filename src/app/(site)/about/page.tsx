@@ -10,8 +10,8 @@ import { FALLBACK } from "@/lib/data/fallbacks";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "About the Artist",
-  description: "Biography, artist statement and practice of the mixed-media artist Vinggz.",
+  title: "About Us",
+  description: "A small studio, a world of possibilities: how every Vinggz piece is made by hand, in resin and texture.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,6 +19,9 @@ export default async function AboutPage() {
   const about = await getSiteContent("about");
   const biography = about.biography?.filter((p) => p.trim()).length ? about.biography : FALLBACK.biography;
   const statement = about.statement || FALLBACK.statement;
+  const headline = about.headline?.trim() || FALLBACK.aboutHeadline;
+  const cut = headline.indexOf(",");
+  const [lead, accent] = cut > 0 ? [headline.slice(0, cut + 1), headline.slice(cut + 1).trim()] : [headline, ""];
   const materials = about.materials?.filter((m) => m.label && m.value).length
     ? about.materials
     : FALLBACK.materials;
@@ -32,9 +35,10 @@ export default async function AboutPage() {
 
         <div className="flex flex-col gap-14 lg:pt-16">
           <Reveal className="flex flex-col gap-5">
-            <p className="label text-smoke">About the artist</p>
-            <h1 className="font-serif text-5xl leading-[1.02] text-moonlight sm:text-7xl">
-              Vinggz<span className="block font-script text-[0.8em] text-silver">in the studio</span>
+            <p className="label text-smoke">About us</p>
+            <h1 className="font-serif text-5xl leading-[1.05] text-moonlight sm:text-6xl">
+              {lead}
+              {accent ? <span className="mt-2 block font-script text-[0.85em] leading-[1.15] text-silver">{accent}</span> : null}
             </h1>
           </Reveal>
 

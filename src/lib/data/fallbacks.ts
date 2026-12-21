@@ -2,17 +2,18 @@
 export const FALLBACK = {
   heroHeadline: "Where shadow holds the light.",
   heroSubline: "Mixed media artist",
+  aboutHeadline: "A small studio, a world of possibilities.",
   statement:
-    "I build each work in layers, the way a wing is built from feathers. Paint, paper, metal and ash settle over one another until the darkness begins to hold its own light.",
+    "It's a small space, but one that holds endless ideas, experiments and possibilities. And I wouldn't have it any other way.",
   biography: [
-    "Vinggz is a mixed-media artist whose work moves between painting, collage and sculpture. Each piece begins in darkness, with a black ground, and is slowly built up in translucent layers of pigment, found paper, metal leaf and texture.",
-    "The recurring image of the wing runs through the practice: a symbol of shelter and of release, of something that folds inward to protect and opens outward to rise.",
-    "The works are made slowly, by hand, and each is one of a kind. Enquiries about available pieces and commissions are always welcome.",
+    "Every creation begins in my little studio, a space where I get to slow down, experiment and simply work in my own zone. It's where textures are explored, layers come together, resin finds its form and ideas often take unexpected turns.",
+    "I work on each piece with my own hands, taking the time to enjoy the process rather than rushing towards the finished result. Some days are about experimenting with materials, some about figuring things out as I go, and others about watching an idea turn into something I hadn't quite imagined.",
+    "From my own creative explorations to customised pieces inspired by a client's or designer's vision, every artwork is made with curiosity, patience and a love for the little details.",
   ],
   materials: [
-    { label: "Medium", value: "Mixed media on canvas, paper and panel" },
-    { label: "Process", value: "Layered pigment, collage, metal leaf and texture" },
-    { label: "Influences", value: "Light and shadow, flight, memory and the hand-made mark" },
+    { label: "Medium", value: "Resin, texture and mixed media" },
+    { label: "Process", value: "Made by hand, layer by layer, in a small studio" },
+    { label: "Commissions", value: "Customised pieces from a client's or designer's vision" },
   ],
   founders: {
     image: "/images/founders/jiji.webp",

@@ -97,6 +97,7 @@ function HeroSection({ initial }: { initial: HeroContent }) {
 }
 
 function AboutSection({ initial }: { initial: AboutContent }) {
+  const [headline, setHeadline] = useState(initial.headline ?? "");
   const [bio, setBio] = useState<string[]>(initial.biography?.length ? initial.biography : [""]);
   const [statement, setStatement] = useState(initial.statement ?? "");
   const [portrait, setPortrait] = useState(initial.portrait_url ?? "");
@@ -117,10 +118,13 @@ function AboutSection({ initial }: { initial: AboutContent }) {
       title="About"
       description="Biography, artist statement, portrait and the materials list on the About page. The statement also appears on the homepage."
       pending={pending}
-      onSave={() => save({ biography: bio, statement, portrait_url: portrait, materials })}
+      onSave={() => save({ headline, biography: bio, statement, portrait_url: portrait, materials })}
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_260px]">
         <div className="flex flex-col gap-6">
+          <Field label="Page heading" htmlFor="about-headline" hint="Text after the first comma is shown in the script face.">
+            <input id="about-headline" className={inputClass} value={headline} maxLength={160} onChange={(e) => setHeadline(e.target.value)} />
+          </Field>
           <Field label="Biography paragraphs">
             <div className="flex flex-col gap-3">
               {bio.map((p, i) => (

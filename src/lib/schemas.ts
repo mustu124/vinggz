@@ -84,6 +84,7 @@ export const heroContentSchema = z.object({
 });
 
 export const aboutContentSchema = z.object({
+  headline: str(160),
   biography: z.array(z.string().trim().max(3000)).max(12).default([]),
   statement: str(1200),
   portrait_url: str(2000),
