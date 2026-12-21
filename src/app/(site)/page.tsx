@@ -3,7 +3,6 @@ import { InstagramSection } from "@/components/InstagramSection";
 import { EnquiryCallout } from "@/components/home/EnquiryCallout";
 import { FeaturedWorks } from "@/components/home/FeaturedWorks";
 import { Hero } from "@/components/home/Hero";
-import { PressPreview } from "@/components/home/PressPreview";
 import { Statement } from "@/components/home/Statement";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -12,7 +11,6 @@ import {
   getArtworks,
   getFeaturedArtworks,
   getInstagramPosts,
-  getPressMentions,
   getSiteContent,
 } from "@/lib/data";
 import { FALLBACK } from "@/lib/data/fallbacks";
@@ -24,13 +22,12 @@ const LayersBlock = dynamic(() => import("@/components/home/LayersBlock").then((
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [hero, about, featured, artworks, posts, press] = await Promise.all([
+  const [hero, about, featured, artworks, posts] = await Promise.all([
     getSiteContent("hero"),
     getSiteContent("about"),
     getFeaturedArtworks(),
     getArtworks(),
     getInstagramPosts(6),
-    getPressMentions(3),
   ]);
 
   // Collage layers: gallery details first, then covers, from up to three works.
@@ -80,8 +77,6 @@ export default async function HomePage() {
           />
         </Container>
       </section>
-
-      <PressPreview items={press} />
 
       <EnquiryCallout />
     </>

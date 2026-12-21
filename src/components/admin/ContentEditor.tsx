@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowDown, ArrowUp, FileUp, Loader2, Plus, X } from "lucide-react";
-import { useRef, useState, useTransition, type ReactNode } from "react";
+import { ArrowDown, ArrowUp, Plus, X } from "lucide-react";
+import { useState, useTransition, type ReactNode } from "react";
 import { toast } from "sonner";
 import { saveSiteContent } from "@/app/admin/actions/content";
 import { siteContentSchemas } from "@/lib/schemas";
@@ -16,7 +16,6 @@ import type {
   SiteContentKey,
   SocialContent,
 } from "@/lib/types";
-import { uploadToStorage } from "@/lib/upload";
 import { SingleImageUpload } from "./ImageUpload";
 import { adminBtn, Field, inputClass, Panel } from "./ui";
 
@@ -272,58 +271,6 @@ function SocialSection({ initial }: { initial: SocialContent }) {
   );
 }
 
-function PressKitSection({ initial }: { initial: PressKitContent }) {
-  const [v, setV] = useState({ url: "", file_name: "", ...initial });
-  const [pct, setPct] = useState<number | null>(null);
-  const input = useRef<HTMLInputElement>(null);
-  const { pending, save } = useSave("press_kit");
-
-  async function onFile(file?: File) {
-    if (!file) return;
-    if (file.size > 25 * 1024 * 1024) {
-      toast.error("Please use a file under 25 MB.");
-      return;
-    }
-    setPct(0);
-    try {
-      const url = await uploadToStorage(file, "site", setPct, { compress: false });
-      const next = { url, file_name: file.name };
-      setV(next);
-      save(next);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Upload failed.");
-    } finally {
-      setPct(null);
-      if (input.current) input.current.value = "";
-    }
-  }
-
-  return (
-    <Section id="press_kit" title="Press kit" description="Optional. When a file is set, a “Press kit” button appears on the Visibility page." pending={pending} onSave={() => save(v)}>
-      <div className="flex flex-col gap-4">
-        {v.url ? (
-          <div className="flex items-center justify-between gap-4 border border-gunmetal px-4 py-3">
-            <a href={v.url} target="_blank" rel="noopener noreferrer" className="truncate text-sm text-moonlight hover:text-silver">
-              {v.file_name || v.url}
-            </a>
-            <button type="button" className={adminBtn.icon} onClick={() => setV({ url: "", file_name: "" })} aria-label="Remove press kit">
-              <X className="h-4 w-4" strokeWidth={1.4} />
-            </button>
-          </div>
-        ) : (
-          <p className="text-sm text-smoke">No press kit uploaded.</p>
-        )}
-        <button type="button" disabled={pct !== null} onClick={() => input.current?.click()} className={`${adminBtn.ghost} w-fit`}>
-          {pct !== null ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileUp className="h-4 w-4" strokeWidth={1.3} />}
-          {pct !== null ? `Uploading ${pct}%` : v.url ? "Replace file" : "Upload file"}
-        </button>
-        <p className="text-xs text-smoke">After removing a file, press Save.</p>
-        <input ref={input} type="file" accept=".pdf,.zip,image/*" className="sr-only" tabIndex={-1} onChange={(e) => onFile(e.target.files?.[0])} />
-      </div>
-    </Section>
-  );
-}
-
 function FeaturedSection({ initial, artworks }: { initial: HomepageFeaturedContent; artworks: Artwork[] }) {
   const byId = new Map(artworks.map((a) => [a.id, a]));
   const [ids, setIds] = useState<string[]>((initial.artwork_ids ?? []).filter((id) => byId.has(id)));
@@ -415,7 +362,6 @@ export function ContentEditor({
       <FoundersSection initial={content.founders} />
       <SocialSection initial={content.social} />
       <ContactSection initial={content.contact} />
-      <PressKitSection initial={content.press_kit} />
     </div>
   );
 }

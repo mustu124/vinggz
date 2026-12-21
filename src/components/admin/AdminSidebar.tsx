@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Newspaper,
   Palette,
   X,
 } from "lucide-react";
@@ -22,7 +21,6 @@ const LINKS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/admin/artworks", label: "Artworks", icon: Palette },
   { href: "/admin/instagram", label: "Instagram", icon: ImageIcon },
-  { href: "/admin/press", label: "Press and Visibility", icon: Newspaper },
   { href: "/admin/content", label: "Site Content", icon: FileText },
 ];
 

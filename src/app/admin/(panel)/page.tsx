@@ -13,25 +13,22 @@ export default async function DashboardPage() {
     if (filter) q = q.eq(filter[0], filter[1]);
     return q;
   };
-  const [all, published, featured, insta, press] = await Promise.all([
+  const [all, published, featured, insta] = await Promise.all([
     count("artworks"),
     count("artworks", ["is_published", true]),
     count("artworks", ["is_featured", true]),
     count("instagram_posts"),
-    count("press_mentions"),
   ]);
-  const error = [all, published, featured, insta, press].find((r) => r.error)?.error;
+  const error = [all, published, featured, insta].find((r) => r.error)?.error;
 
   const cards = [
     { label: "Artworks", value: all.count, href: "/admin/artworks", note: `${featured.count ?? 0} featured` },
     { label: "Published", value: published.count, href: "/admin/artworks", note: `${(all.count ?? 0) - (published.count ?? 0)} hidden` },
     { label: "Instagram posts", value: insta.count, href: "/admin/instagram", note: "Added manually" },
-    { label: "Press entries", value: press.count, href: "/admin/press", note: "Exhibitions, press, awards" },
   ];
   const quick = [
     { label: "Add an artwork", href: "/admin/artworks/new" },
     { label: "Add an Instagram post", href: "/admin/instagram" },
-    { label: "Add a press entry", href: "/admin/press" },
     { label: "Edit the About page", href: "/admin/content#about" },
     { label: "Edit the Founders page", href: "/admin/content#founders" },
     { label: "Choose homepage featured works", href: "/admin/content#homepage_featured" },

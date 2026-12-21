@@ -14,7 +14,6 @@ const SECTIONS = [
   ["founders", "Founders"],
   ["social", "Social"],
   ["contact", "Contact"],
-  ["press_kit", "Press kit"],
 ] as const;
 
 export default async function AdminContentPage() {

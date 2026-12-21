@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Portrait } from "@/components/about/Portrait";
 import { EnquiryCallout } from "@/components/home/EnquiryCallout";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Divider } from "@/components/ui/Divider";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
@@ -80,15 +79,6 @@ export default async function AboutPage() {
             </RevealItem>
           ))}
         </RevealGroup>
-
-        <Reveal className="mt-20 flex flex-col items-start justify-between gap-6 border-y border-gunmetal py-10 sm:flex-row sm:items-center">
-          <p className="font-serif text-2xl italic text-moonlight/90">
-            Exhibitions, press and recognition are listed on the Visibility page.
-          </p>
-          <Button href="/press" variant="ghost-line">
-            View visibility
-          </Button>
-        </Reveal>
       </Container>
 
       <EnquiryCallout />
