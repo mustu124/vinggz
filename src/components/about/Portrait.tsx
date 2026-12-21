@@ -15,25 +15,28 @@ export function Portrait({
   alt,
   fallback = "wing",
   className,
+  contain = false,
 }: {
   src?: string;
   alt: string;
   fallback?: "wing" | "frame";
   className?: string;
+  /** Show the whole photo, resized to fit: no crop and no parallax overscan. */
+  contain?: boolean;
 }) {
   const reduce = useReducedMotionSafe();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-8%", "8%"]);
+  const y = useTransform(scrollYProgress, [0, 1], reduce || contain ? ["0%", "0%"] : ["-8%", "8%"]);
 
   return (
     <div
       ref={ref}
       className={className ?? "relative aspect-[4/5] w-full overflow-hidden border border-gunmetal bg-graphite lg:aspect-[3/4]"}
     >
-      <motion.div style={{ y }} className="absolute -inset-y-[10%] inset-x-0">
+      <motion.div style={{ y }} className={contain ? "absolute inset-0" : "absolute -inset-y-[10%] inset-x-0"}>
         {src ? (
-          <ArtworkImage src={src} alt={alt} sizes="(min-width: 1024px) 45vw, 100vw" priority />
+          <ArtworkImage src={src} alt={alt} sizes="(min-width: 1024px) 45vw, 100vw" priority className={contain ? "object-contain" : undefined} />
         ) : fallback === "frame" ? (
           <ImagePlaceholder note="Portrait coming soon" />
         ) : (
@@ -42,7 +45,9 @@ export function Portrait({
           </div>
         )}
       </motion.div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent" />
+      {contain ? null : (
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent" />
+      )}
     </div>
   );
 }

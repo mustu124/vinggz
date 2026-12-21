@@ -35,7 +35,8 @@ export default async function FoundersPage() {
         {/* Portrait: first on mobile, left column (about 45%) on desktop */}
         <Reveal className="lg:sticky lg:top-28">
           <Portrait src={founders.image_url || FALLBACK.founders.image} alt={`Portrait of ${name}`} fallback="frame"
-            className="relative aspect-[4/5] w-full overflow-hidden border border-gunmetal bg-graphite"
+            contain
+            className="relative aspect-[5/6] w-full overflow-hidden border border-gunmetal bg-graphite"
           />
         </Reveal>
 
