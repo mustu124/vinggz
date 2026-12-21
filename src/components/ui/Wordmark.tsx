@@ -46,7 +46,7 @@ export function Wordmark({
         animate={{ strokeDashoffset: 0, fillOpacity: 1 }}
         transition={{
           strokeDashoffset: { duration, delay, ease: EASE },
-          fillOpacity: { duration: 0.5, delay: delay + duration * 0.7, ease: EASE },
+          fillOpacity: { duration: Math.min(0.5, duration * 0.7), delay: delay + duration * 0.6, ease: EASE },
         }}
         fill="currentColor"
         style={{ fontFamily: "var(--font-script)" }}

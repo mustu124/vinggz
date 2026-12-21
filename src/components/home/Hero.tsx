@@ -34,7 +34,7 @@ export function Hero({
   // Wait for the intro loader before the wordmark writes itself.
   const seen = useIntroSeen();
   const ready = seen !== null;
-  const d = seen ? 0.1 : 2.0;
+  const d = seen ? 0.05 : 1.15;
 
   const contentOpacity = useTransform(scrollYProgress, [0.55, 0.95], [1, 0]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -60]);
@@ -83,7 +83,7 @@ export function Hero({
             {!ready ? (
               <div className="aspect-[320/120] w-full" />
             ) : (
-              <Wordmark animate delay={d} duration={0.7} className="w-full" />
+              <Wordmark animate delay={d} duration={0.5} className="w-full" />
             )}
           </div>
 
@@ -91,7 +91,7 @@ export function Hero({
             className="label mt-6 text-silver"
             initial={{ opacity: 0, y: 14 }}
             animate={!ready ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE, delay: d + 0.5 }}
+            transition={{ duration: 0.45, ease: EASE, delay: d + 0.3 }}
           >
             {label}
           </motion.p>
@@ -99,7 +99,7 @@ export function Hero({
             className="mt-4 max-w-md font-serif text-2xl italic text-moonlight/90 sm:text-3xl"
             initial={{ opacity: 0, y: 14 }}
             animate={!ready ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE, delay: d + 0.54 }}
+            transition={{ duration: 0.45, ease: EASE, delay: d + 0.33 }}
           >
             {line}
           </motion.p>
@@ -107,7 +107,7 @@ export function Hero({
             className="mt-10 flex w-full max-w-xs flex-col items-stretch gap-4 sm:w-auto sm:max-w-none sm:flex-row sm:items-center"
             initial={{ opacity: 0, y: 14 }}
             animate={!ready ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE, delay: d + 0.58 }}
+            transition={{ duration: 0.45, ease: EASE, delay: d + 0.36 }}
           >
             <Button href="/works" variant="ghost-line" size="lg" className="w-full sm:w-auto">
               {primaryLabel}

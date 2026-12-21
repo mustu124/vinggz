@@ -12,7 +12,7 @@ export const INTRO_KEY = "vinggz-intro-seen";
 
 /**
  * First visit per session: a hairline feather draws itself, the wordmark
- * writes itself, then the screen lifts away (about 2s in total).
+ * writes itself, then the screen lifts away (about 1.1s in total).
  *
  * The overlay is server-rendered so the site never flashes before it. An
  * inline script in <head> marks <html data-intro="seen"> for returning
@@ -34,7 +34,7 @@ export function IntroLoader() {
         /* storage blocked: loader simply shows again next time */
       }
       setDone(true);
-    }, 1500);
+    }, 800);
     return () => window.clearTimeout(timer);
   }, [seen]);
 
@@ -52,7 +52,7 @@ export function IntroLoader() {
           data-intro-loader
           aria-hidden
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-obsidian"
-          exit={{ y: "-100%", transition: { duration: 0.5, ease: EASE } }}
+          exit={{ y: "-100%", transition: { duration: 0.35, ease: EASE } }}
         >
           <svg viewBox="0 0 64 16" className="h-10 w-40 text-silver" fill="none">
             {[SMALL_FEATHER.vane, SMALL_FEATHER.shaft, SMALL_FEATHER.barbs].map((d, i) => (
@@ -64,18 +64,18 @@ export function IntroLoader() {
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
                 transition={{
-                  pathLength: { duration: 0.7, ease: EASE, delay: i * 0.05 },
-                  opacity: { duration: 0.2, delay: i * 0.05 },
+                  pathLength: { duration: 0.45, ease: EASE, delay: i * 0.03 },
+                  opacity: { duration: 0.15, delay: i * 0.03 },
                 }}
               />
             ))}
           </svg>
-          <Wordmark animate delay={0.45} duration={0.7} className="mt-6 w-56 text-moonlight sm:w-72" />
+          <Wordmark animate delay={0.2} duration={0.5} className="mt-6 w-56 text-moonlight sm:w-72" />
           <motion.span
             className="mt-6 h-px w-24 origin-left bg-silver/50"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 1.4, ease: EASE }}
+            transition={{ duration: 0.75, ease: EASE }}
           />
         </motion.div>
       ) : null}
